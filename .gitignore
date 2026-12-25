@@ -5,3 +5,4 @@
 # Rust generated files
 Cargo.lock
 
+**/target/
