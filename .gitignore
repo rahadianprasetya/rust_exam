@@ -1,0 +1,7 @@
+
+# Rust build artifacts
+**/target/
+
+# Rust generated files
+Cargo.lock
+
