@@ -45,9 +45,29 @@ fn main() {
     io::stdin().read_line(&mut age_input).unwrap();
     io::stdin().read_line(&mut height_input).unwrap();
     io::stdin().read_line(&mut adult_input).unwrap();
-    let age: i32 = age_input.trim().parse().unwrap();
-    let height: i32 = height_input.trim().parse().unwrap();
-    let has_adult: bool = adult_input.trim().parse().unwrap();
+    let age: i32 = match age_input.trim().parse() {
+        Ok(value) => value,
+        Err(_) => {
+            println!("Invalid age");
+            return;
+        }
+    };
+
+    let height: i32 = match height_input.trim().parse() {
+        Ok(value) => value,
+        Err(_) => {
+            println!("Invalid height");
+            return;
+        }
+    };
+
+    let has_adult: bool = match adult_input.trim().parse() {
+        Ok(value) => value,
+        Err(_) => {
+            println!("Invalid input: please enter true or false");
+            return;
+        }
+    };
     // Tulis kode kamu di bawah ini
     let result: &str = validation(age, height, has_adult);
     println!("{}", result);
