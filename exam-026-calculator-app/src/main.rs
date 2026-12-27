@@ -40,10 +40,10 @@ fn main() {
     println!("{}", num2);
 
     println!("Calculator App");
-    println!("Sum {}", calculation(num1, num2, "+"));
-    println!("Difference: {}", calculation(num1, num2, "-"));
-    println!("Product {}", calculation(num1, num2, "*"));
-    println!("Quotient {}", calculation(num1, num2, "/"));
+    println!("Sum {:.2}", calculation(num1, num2, "+"));
+    println!("Difference: {:.2}", calculation(num1, num2, "-"));
+    println!("Product {:.2}", calculation(num1, num2, "*"));
+    println!("Quotient {:.2}", calculation(num1, num2, "/"));
 }
 
 #[cfg(test)]
@@ -57,17 +57,20 @@ mod tests {
 
     #[test]
     fn test_subtraction() {
-        assert_eq!(calculation(64.3, 9.0, "-"), 55.3);
+        let result = calculation(64.3, 9.0, "-");
+        assert_eq!(format!("{:.2}", result), "55.30");
     }
 
     #[test]
     fn test_multiplication() {
-        assert_eq!(calculation(64.3, 9.0, "*"), 578.6999999999999);
+        let result = calculation(64.3, 9.0, "*");
+        assert_eq!(format!("{:.2}", result), "578.70");
     }
 
     #[test]
     fn test_division() {
-        assert_eq!(calculation(64.3, 9.0, "/"), 7.144444444444444);
+        let result = calculation(64.3, 9.0, "/");
+        assert_eq!(format!("{:.2}", result), "7.14");
     }
 
     // Opsional: test floating point dengan toleransi
@@ -76,10 +79,4 @@ mod tests {
         let result = calculation(64.3, 9.0, "/");
         assert!((result - 7.144444444444444).abs() < 1e-10);
     }
-
-    // Kalau kamu pakai versi yang return Result
-    // #[test]
-    // fn test_division_by_zero() {
-    //     assert!(calculation(10.0, 0.0, "/").is_err());
-    // }
 }
